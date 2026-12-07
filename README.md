@@ -1,0 +1,5 @@
+# Lessons IFAPME
+
+Supports de cours, IFAPME Charleroi (Pôle Numérique E6K), 2026-2027.
+
+- `courses/` : un fichier par séance, publié au fur et à mesure.
