@@ -3,7 +3,7 @@
 JavaScript s'exécute **dans le navigateur**. Il rend la page vivante : réagir à un clic, changer un texte,
 aller chercher des données sans recharger.
 
-Les exercices : [JavaScript, les bases en 8 exercices](../courses/01__js-bases-exercices.md)
+Les exercices : [JavaScript, les bases en 9 exercices](../courses/01__js-bases-exercices.md)
 
 ## 1. Où l'écrire ?
 

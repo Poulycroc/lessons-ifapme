@@ -1,4 +1,4 @@
-# JavaScript : les bases en 8 exercices
+# JavaScript : les bases en 9 exercices
 
 Le cours : [JavaScript, les bases](../theorie/07__js-bases.md). Non coté, sans IA.
 
@@ -10,7 +10,7 @@ Les fichiers de départ sont dans [00__html-js-css-base](00__html-js-css-base) :
 2. Ouvrez `index.html` dans le navigateur, puis la console : `F12` (sur Mac : `Cmd` + `Option` + `J` dans Chrome).
 3. Vous devez lire « Ça marche ».
 
-Tout votre code va dans `script.js`.
+Tout votre code va dans `script.js`. L'exercice 9 a son propre dossier.
 
 ## 1. Se présenter
 
@@ -102,6 +102,80 @@ Déjà dans `index.html` aussi :
 3. Un clic sur un article le supprime.
 
 Indice : un formulaire recharge la page. Pour l'empêcher, il faut `event.preventDefault()`.
+
+## 9. Le juste nombre
+
+L'ordinateur choisit un nombre entre 1 et 100. Le joueur le devine, la page répond « C'est plus » ou « C'est moins ».
+
+Environ 45 minutes, seul ou à deux.
+
+### Préparer
+
+Créez un **nouveau** dossier `02-juste-nombre` avec `index.html`, `style.css` et `script.js`. Dans le `<body>` :
+
+```html
+<h1>Le juste nombre</h1>
+
+<form id="formulaire">
+  <label for="essai">Votre nombre, de 1 à 100</label>
+  <input id="essai" type="number">
+  <button id="valider">Essayer</button>
+</form>
+
+<p id="message"></p>
+<p>Essais : <span id="essais">0</span></p>
+<button id="rejouer">Rejouer</button>
+
+<script src="script.js"></script>
+```
+
+### 9.1 Le nombre secret
+
+Cette ligne donne un nombre entier au hasard, de 1 à 100 :
+
+```js
+let secret = Math.floor(Math.random() * 100) + 1;
+```
+
+Affichez-le dans la console, pour pouvoir tester. Rechargez plusieurs fois : il doit changer.
+
+### 9.2 Lire la réponse
+
+Quand on envoie le formulaire, affichez dans la console le nombre écrit par le joueur. La page ne doit pas se recharger.
+
+Attention : `.value` donne toujours du **texte**. `Number(...)` le transforme en nombre.
+
+### 9.3 Plus ou moins
+
+Affichez dans `#message` :
+
+| Situation | Message |
+|---|---|
+| Le secret est plus grand | C'est plus ! |
+| Le secret est plus petit | C'est moins ! |
+| C'est le bon nombre | Gagné ! |
+
+### 9.4 Compter les essais
+
+À chaque essai, le nombre affiché dans `#essais` augmente de 1.
+
+### 9.5 Refuser les mauvaises réponses
+
+Champ vide, `0`, `101` : affichez « Un nombre de 1 à 100 ». Cet essai ne compte **pas**.
+
+### 9.6 Rejouer
+
+Le bouton « Rejouer » choisit un nouveau secret, remet les essais à 0 et vide le message et le champ.
+
+### Le juste nombre, pour les rapides
+
+1. Quand on a gagné, le bouton « Essayer » ne marche plus, jusqu'à « Rejouer ».
+2. Le message est vert quand on gagne.
+3. Maximum 7 essais. Ensuite : « Perdu, c'était 42 ».
+4. Affichez la liste des nombres déjà essayés.
+5. Gardez le meilleur score après avoir rechargé la page, avec `localStorage`.
+
+Avant d'envoyer, retirez le `console.log` du secret.
 
 ## Pour les rapides
 
