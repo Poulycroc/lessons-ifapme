@@ -4,7 +4,7 @@ Le cours : [JavaScript, les bases](../theorie/07__js-bases.md). Non coté, sans 
 
 ## Préparer
 
-Créez un dossier `js-bases` avec 2 fichiers.
+Créez un dossier `01-js-bases` avec 2 fichiers.
 
 `index.html` :
 
@@ -122,3 +122,7 @@ Indice : un formulaire recharge la page. Pour l'empêcher, il faut `event.preven
 - Exercice 8 : affichez le nombre d'articles, toujours à jour.
 - Exercice 8 : gardez la liste après avoir rechargé la page, avec `localStorage`.
 - Exercice 5 : refaites-le avec `filter()` et `reduce()`, sans boucle `for`.
+
+## À la fin du cours
+
+Envoyez vos exercices sur votre repo : [Créer son repo GitHub](../theorie/06__creer-son-repo-github.md).
