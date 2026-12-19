@@ -4,6 +4,7 @@
 // Open: http://localhost:8000/tools/slides.php?f=private/00__presentation.md
 // Answers: wrap them in <!-- corrige --> ... <!-- /corrige -->. Hidden by default, shown with &c=1 (key "c" toggles).
 // Trainer notes: <!-- formateur --> ... <!-- /formateur -->, never shown here.
+// Side-screen notes: add &n=1. Smaller text, next card title in the footer, no click to advance (arrows only).
 // ponytail: handles headings, lists, tables, quotes, bold, inline code, code blocks, paragraphs. Use Marp if images are needed.
 
 $root = realpath(__DIR__ . '/..');
@@ -101,19 +102,32 @@ $slides = preg_split('/^---\s*$/m', $markdown);
   td { padding: .2em .8em; border-bottom: 1px solid #bcc0cc; }
   tr:first-child { font-weight: bold; }
   footer { position: fixed; right: 2vw; bottom: 2vh; font-size: .6em; color: #6c6f85; }
+  .notes { font: clamp(15px, 1.35vw, 24px)/1.4 system-ui, sans-serif; }
+  .notes section { padding: 3vh 4vw 8vh; justify-content: flex-start; background: none; }
+  .notes :is(h1, h2, h3, p, li)::before { content: none; }
+  .notes h3 { margin: .9em 0 .2em; }
+  .notes li { margin: .2em 0; padding-left: 1em; text-indent: -1em; }
+  .notes li::before { content: "\203A  "; position: static; font-size: 1em; line-height: inherit; }
+  .notes :is(code, pre) { font-family: ui-monospace, monospace; }
+  .notes pre { font-size: .95em; padding: .6em .8em; margin: .2em 0; }
+  .notes footer { left: 0; right: 0; bottom: 0; padding: .5em 4vw; font-size: .9em; background: #e6e9ef; }
 </style>
+<body<?= isset($_GET['n']) ? ' class="notes"' : '' ?>>
 <?php foreach ($slides as $slide): ?>
 <section><?= render($slide) ?></section>
 <?php endforeach ?>
 <footer></footer>
 <script>
   const slides = document.querySelectorAll('section');
+  const notes = document.body.classList.contains('notes');
   let current = Number(location.hash.slice(1)) || 0;
   function show(index) {
     current = Math.max(0, Math.min(slides.length - 1, index));
     slides.forEach((slide, i) => slide.classList.toggle('on', i === current));
-    document.querySelector('footer').textContent = `${current + 1} / ${slides.length}`;
+    document.querySelector('footer').textContent = `${current + 1} / ${slides.length}`
+      + (notes && slides[current + 1] ? ` · Ensuite : ${slides[current + 1].querySelector('h1, h2').textContent}` : '');
     location.hash = current;
+    scrollTo(0, 0);
   }
   addEventListener('keydown', (event) => {
     if (['ArrowRight', ' ', 'PageDown'].includes(event.key)) show(current + 1);
@@ -124,6 +138,6 @@ $slides = preg_split('/^---\s*$/m', $markdown);
       location = url;
     }
   });
-  addEventListener('click', () => show(current + 1));
+  if (!notes) addEventListener('click', () => show(current + 1));
   show(current);
 </script>
