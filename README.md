@@ -3,3 +3,4 @@
 Supports de cours, IFAPME Charleroi (Pôle Numérique E6K), 2026-2027.
 
 - `courses/` : un fichier par séance, publié au fur et à mesure.
+- `theorie/` : les fiches de référence (installation, CRUD), à relire quand vous en avez besoin.
