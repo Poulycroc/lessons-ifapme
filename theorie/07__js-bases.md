@@ -45,6 +45,14 @@ console.log(Number('5') + 3);  // 8
 
 Ce qui vient d'un champ de formulaire est **toujours du texte**. Pour calculer : `Number(...)`.
 
+### Attention à l'apostrophe
+
+`'C'est plus'` provoque une erreur : l'apostrophe ferme le texte trop tôt. Prenez des guillemets doubles :
+
+```js
+console.log("C'est plus");
+```
+
 ## 3. Les conditions
 
 ```js
@@ -187,6 +195,37 @@ ligne.remove();
 ```js
 const age = Number(document.querySelector('#age').value);
 ```
+
+## 9. Les formulaires
+
+```html
+<form id="formulaire">
+  <input id="prenom">
+  <button>Envoyer</button>
+</form>
+<p id="bonjour"></p>
+```
+
+```js
+const formulaire = document.querySelector('#formulaire');
+const prenom = document.querySelector('#prenom');
+
+formulaire.addEventListener('submit', (event) => {
+  event.preventDefault();           // ne recharge pas la page
+
+  if (prenom.value.trim() === '') {
+    return;                         // on sort : la suite n'est pas exécutée
+  }
+
+  document.querySelector('#bonjour').textContent = `Bonjour ${prenom.value}`;
+  prenom.value = '';                // vide le champ
+});
+```
+
+- On écoute `submit` sur le **formulaire**, pas `click` sur le bouton : la touche Entrée marche aussi.
+- Un formulaire recharge la page par défaut. `preventDefault()` l'en empêche.
+- On lit `.value` **dans** la fonction, au moment de l'envoi. En dehors, le champ est encore vide.
+- `.trim()` enlève les espaces au début et à la fin.
 
 ## Lire une erreur
 
