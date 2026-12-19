@@ -4,29 +4,13 @@ Le cours : [JavaScript, les bases](../theorie/07__js-bases.md). Non coté, sans 
 
 ## Préparer
 
-Créez un dossier `01-js-bases` avec 2 fichiers.
+Les fichiers de départ sont dans [00__html-js-css-base](00__html-js-css-base) : `index.html`, `style.css` et `script.js`.
 
-`index.html` :
+1. Créez un dossier `01-js-bases` et recopiez-y les 3 fichiers.
+2. Ouvrez `index.html` dans le navigateur, puis la console : `F12` (sur Mac : `Cmd` + `Option` + `J` dans Chrome).
+3. Vous devez lire « Ça marche ».
 
-```html
-<!doctype html>
-<html lang="fr">
-<meta charset="utf-8">
-<title>JS, les bases</title>
-
-<h1>JS, les bases</h1>
-
-<script src="script.js"></script>
-```
-
-`script.js` :
-
-```js
-console.log('Ça marche');
-```
-
-Ouvrez `index.html` dans le navigateur, puis la console : `F12` (sur Mac : `Cmd` + `Option` + `J` dans Chrome).
-Vous devez lire « Ça marche ».
+Tout votre code va dans `script.js`.
 
 ## 1. Se présenter
 
@@ -88,7 +72,7 @@ Résultat attendu : `12.2`, `17`, `3`.
 
 ## 7. Le compteur
 
-On passe dans la page. Ajoutez dans `index.html`, **avant** la balise `<script>` :
+On passe dans la page. Ces éléments sont déjà dans `index.html` :
 
 ```html
 <p>Compteur : <span id="valeur">0</span></p>
@@ -102,6 +86,8 @@ On passe dans la page. Ajoutez dans `index.html`, **avant** la balise `<script>`
 3. À partir de 10, le nombre devient rouge. Il redevient normal en dessous.
 
 ## 8. La liste de courses
+
+Déjà dans `index.html` aussi :
 
 ```html
 <form id="formulaire">

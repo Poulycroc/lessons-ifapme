@@ -5,11 +5,8 @@ Un repo (dépôt) est un dossier de projet dont on garde tout l'historique.
 - **Git** : le programme, sur votre ordinateur. Il enregistre les versions.
 - **GitHub** : le site, sur internet. Il garde une copie et permet de la partager.
 
-```mermaid
-flowchart LR
-    A[Votre dossier] -- git add --> B[Préparé]
-    B -- git commit --> C[Historique sur votre ordinateur]
-    C -- git push --> D[GitHub]
+```
+votre dossier  -- add -->  préparé  -- commit -->  historique local  -- push -->  GitHub
 ```
 
 ## Votre repo de l'année
@@ -22,6 +19,7 @@ lpb/
   README.md
   01-js-bases/
     index.html
+    style.css
     script.js
   02-php-bases/
   03-crud/
