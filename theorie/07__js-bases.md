@@ -118,7 +118,36 @@ console.log(triple(5));   // 15
 
 Sans `return`, une fonction renvoie `undefined`.
 
-## 7. Changer la page
+## 7. Le hasard : comment ça marche ?
+
+[Documentation MDN](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Math/random)
+
+`Math.random()` donne un nombre à virgule, de 0 à presque 1. Il peut donner 0, jamais 1.
+À chaque appel, le nombre change.
+
+Pour lancer un dé, il faut un nombre **entier**, de 1 à 6 :
+
+```js
+const de = Math.floor(Math.random() * 6) + 1;
+```
+
+Le calcul se lit de l'intérieur vers l'extérieur. Voici trois tirages, étape par étape :
+
+| Étape | Ce que ça fait | Le plus petit | Au milieu | Le plus grand |
+|---|---|---|---|---|
+| `Math.random()` | Tire un nombre | 0 | 0.5 | 0.99 |
+| `* 6` | Agrandit | 0 | 3 | 5.94 |
+| `Math.floor(...)` | Enlève la virgule | 0 | 3 | 5 |
+| `+ 1` | Décale, pour commencer à 1 | **1** | **4** | **6** |
+
+- Le `6` est le nombre de résultats possibles. Le `+ 1` est le plus petit résultat.
+- Sans `Math.floor`, on aurait des dés à 4,37.
+- Sans `+ 1`, on aurait 0 à 5 : parfois 0, jamais 6.
+
+**Est-ce du vrai hasard ?** Pas tout à fait. L'ordinateur fait un calcul dont le résultat a l'air imprévisible : on dit « pseudo-aléatoire ».
+C'est parfait pour un jeu, mais pas pour créer un mot de passe.
+
+## 8. Changer la page
 
 La page est un arbre d'éléments, appelé le **DOM**. JavaScript peut en attraper un et le modifier.
 

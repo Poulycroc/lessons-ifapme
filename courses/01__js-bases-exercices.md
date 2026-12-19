@@ -10,6 +10,8 @@ Les fichiers de départ sont dans [00__html-js-css-base](00__html-js-css-base) :
 2. Ouvrez `index.html` dans le navigateur, puis la console : `F12` (sur Mac : `Cmd` + `Option` + `J` dans Chrome).
 3. Vous devez lire « Ça marche ».
 
+`script.js` contient déjà la correction des exercices 7 et 8, faits ensemble en classe.
+
 Tout votre code va dans `script.js`. L'exercice 9 a son propre dossier.
 
 ## 1. Se présenter
